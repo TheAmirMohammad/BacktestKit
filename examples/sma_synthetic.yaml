@@ -1,0 +1,10 @@
+# SYNTHETIC data (seeded generator) - a demo of the engine, not evidence of any edge.
+data:
+  synthetic: {kind: regime, n: 2000, seed: 42}
+strategy:
+  name: sma_cross
+  params: {fast: 10, slow: 50}
+costs:
+  fee_bps: 5
+  slippage: {model: fixed_bps, bps: 5}
+initial_cash: 100000
