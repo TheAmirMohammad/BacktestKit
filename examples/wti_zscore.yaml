@@ -1,0 +1,11 @@
+# Real data: FRED DCOILWTICO daily close (close-only series; open=high=low=close).
+data:
+  path: data/raw/DCOILWTICO.csv
+  format: fred_csv
+strategy:
+  name: zscore_revert
+  params: {lookback: 20}
+costs:
+  fee_bps: 5
+  slippage: {model: fixed_bps, bps: 10}
+bars_per_year: 252

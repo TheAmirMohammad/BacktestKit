@@ -1,0 +1,11 @@
+# Walk-forward with an untouched final holdout, SYNTHETIC data.
+base:
+  data:
+    synthetic: {kind: regime, n: 3000, seed: 7}
+  strategy: {name: sma_cross}
+grid:
+  strategy.params.fast: [5, 10, 20]
+  strategy.params.slow: [50, 100]
+n_folds: 4
+holdout_frac: 0.2
+warmup_bars: 200
