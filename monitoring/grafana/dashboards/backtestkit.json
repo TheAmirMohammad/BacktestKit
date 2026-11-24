@@ -1,0 +1,22 @@
+{
+  "title": "BacktestKit",
+  "uid": "backtestkit",
+  "schemaVersion": 39,
+  "time": {"from": "now-1h", "to": "now"},
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "Runs per minute by status",
+     "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"expr": "sum by (status) (rate(backtestkit_runs_total[5m])) * 60", "legendFormat": "{{status}}"}]},
+    {"id": 2, "type": "timeseries", "title": "Run wall time p50 / p95 (s)",
+     "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [
+       {"expr": "histogram_quantile(0.5, sum by (le) (rate(backtestkit_run_seconds_bucket[5m])))", "legendFormat": "p50"},
+       {"expr": "histogram_quantile(0.95, sum by (le) (rate(backtestkit_run_seconds_bucket[5m])))", "legendFormat": "p95"}]},
+    {"id": 3, "type": "timeseries", "title": "Bars replayed per second",
+     "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8},
+     "datasource": {"type": "prometheus", "uid": "prometheus"},
+     "targets": [{"expr": "rate(backtestkit_bars_processed_total[5m])", "legendFormat": "bars/s"}]}
+  ]
+}
