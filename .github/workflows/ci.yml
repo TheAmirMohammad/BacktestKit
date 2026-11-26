@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --frozen --python 3.12
+      - name: Lint
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Typecheck
+        run: uv run mypy backtestkit
+      - name: Tests
+        run: uv run pytest -q
+      - name: OpenAPI drift
+        run: uv run backtestkit openapi --check
+      - name: Replay smoke
+        run: |
+          uv run backtestkit run examples/sma_synthetic.yaml --out /tmp/run.json
+          uv run backtestkit replay /tmp/run.json

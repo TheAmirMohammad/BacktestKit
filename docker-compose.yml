@@ -1,0 +1,37 @@
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      BACKTESTKIT_DB_URL: postgresql+psycopg://bt:bt@postgres:5432/backtestkit
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  postgres:
+    image: postgres:16-alpine
+    environment: {POSTGRES_USER: bt, POSTGRES_PASSWORD: bt, POSTGRES_DB: backtestkit}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bt"]
+      interval: 3s
+      retries: 20
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    ports: ["9090:9090"]
+    volumes: [./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    depends_on: [api]
+
+  grafana:
+    image: grafana/grafana:11.0.0
+    ports: ["3000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on: [prometheus]
+
+volumes:
+  pgdata:
