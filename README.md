@@ -56,13 +56,14 @@ Modules: `core.py` (integer types), `data.py`, `engine.py`, `strategy.py` (inter
 ```python
 from backtestkit.strategy import Context, Strategy
 
+
 class Breakout(Strategy):
     def on_bar(self, ctx: Context) -> None:
-        closes = ctx.closes(20)            # last 20 closes up to and including bar t
+        closes = ctx.closes(20)  # last 20 closes up to and including bar t
         if len(closes) < 20:
             return
         if ctx.bar.close_f >= max(closes) and ctx.position == 0:
-            ctx.target_percent(0.95)       # fills at the next bar's open at the earliest
+            ctx.target_percent(0.95)  # fills at the next bar's open at the earliest
         elif ctx.bar.close_f <= min(closes) and ctx.position > 0:
             ctx.target_percent(0.0)
 ```
